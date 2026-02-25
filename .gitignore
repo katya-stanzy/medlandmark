@@ -1,0 +1,20 @@
+# Model weights - CRITICAL!
+models/*.pt
+models/*.pth
+models/medsam/
+*.safetensors
+
+# Python
+__pycache__/
+*.pyc
+venv/
+
+# Secrets
+.env
+*.pem
+*.key
+
+# Large files
+*.zip
+data/raw/
+data/processed/
