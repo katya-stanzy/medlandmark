@@ -1,0 +1,26 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Model weights — not baked into image
+models/
+
+# Local dev
+venv/
+.env
+*.pem
+*.key
+
+# Data
+data/
+*.zip
+
+# Docs
+README.md

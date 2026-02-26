@@ -1,8 +1,9 @@
 # Model weights - CRITICAL!
-models/*.pt
-models/*.pth
-models/medsam/
+models/
+*.pt
+*.pth
 *.safetensors
+*.bin
 
 # Python
 __pycache__/
@@ -18,3 +19,7 @@ venv/
 *.zip
 data/raw/
 data/processed/
+
+# Windows system files
+desktop.ini
+Thumbs.db
