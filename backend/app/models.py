@@ -6,7 +6,7 @@ Defines the structure of data returned by /api/predict.
 """
 
 from pydantic import BaseModel
-from typing import Dict, Optional
+from typing import Dict, List, Optional
 
 
 class DetectionStatistics(BaseModel):
@@ -20,8 +20,16 @@ class RequestMetadata(BaseModel):
     timestamp: str
 
 
+class Landmark(BaseModel):
+    """Individual landmark with coordinates and confidence"""
+    label: str
+    x: int
+    y: int
+    confidence: float
+
 class PredictionResponse(BaseModel):
-    landmarks: Dict[str, list]        # {label: [x, y] centroid coordinates}
-    annotated_image_base64: str       # PNG encoded as base64 for frontend display
-    statistics: DetectionStatistics
-    metadata: RequestMetadata
+    """Response model for landmark prediction endpoint"""
+    landmarks: List[Landmark]
+    annotated_image_base64: str
+    statistics: dict
+    metadata: Optional[dict] = None

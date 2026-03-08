@@ -23,3 +23,6 @@ data/processed/
 # Windows system files
 desktop.ini
 Thumbs.db
+
+# Local run scripts
+run_local.sh

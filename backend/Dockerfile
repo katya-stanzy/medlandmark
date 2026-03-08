@@ -13,8 +13,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app/ ./app/
 
-# Models are NOT copied here — mounted or downloaded at runtime
-RUN mkdir -p models
+# Models are mounted as a volume at runtime (see docker-compose.yml).
+# Do NOT copy weights into the image — they are large and change independently.
+RUN mkdir -p /app/models
 
 EXPOSE 8000
 

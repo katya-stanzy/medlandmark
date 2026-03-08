@@ -9,9 +9,6 @@ __pycache__
 *.pyd
 .pytest_cache/
 
-# Model weights — not baked into image
-models/
-
 # Local dev
 venv/
 .env

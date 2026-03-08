@@ -1,0 +1,23 @@
+# API
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.6
+pydantic==2.5.0
+
+# ML core
+# torch and torchvision are intentionally NOT listed here.
+# The base image (pytorch/pytorch:2.5.1-cuda12.1-cudnn9-runtime) already
+# provides GPU-enabled builds. Reinstalling from PyPI would overwrite them
+# with CPU-only wheels and silently break GPU inference.
+numpy==1.26.4
+
+# Models
+ultralytics==8.3.34
+transformers==4.35.0
+
+# Image handling
+Pillow==10.1.0
+pydicom==2.4.3
+
+# Config
+PyYAML==6.0.1

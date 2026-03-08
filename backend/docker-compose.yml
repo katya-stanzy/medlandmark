@@ -1,0 +1,37 @@
+services:
+  api:
+    build: .
+    image: medlandmark-api:latest
+    container_name: medlandmark-api
+
+    # ── GPU access ────────────────────────────────────────────────────────────
+    # Requires NVIDIA Container Toolkit on the host EC2 instance.
+    # See the EC2 GPU setup guide for installation instructions.
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+    # ── Ports ─────────────────────────────────────────────────────────────────
+    # Nginx on the host proxies /api/* to this port; do not expose 8000 publicly.
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    # ── Model weights ─────────────────────────────────────────────────────────
+    # Mount the models directory from the host rather than baking weights into
+    # the image. Update the left-hand path to where weights live on the EC2
+    # instance (e.g. after downloading from S3).
+    volumes:
+      - ./models:/app/models:ro   # ro = read-only inside the container
+
+    # ── Restart policy ────────────────────────────────────────────────────────
+    # Starts automatically when the EC2 instance boots; stops only on explicit
+    # `docker compose down` or instance shutdown. Safe for demo start/stop workflow.
+    restart: unless-stopped
+
+    # ── Environment ───────────────────────────────────────────────────────────
+    environment:
+      - PYTHONUNBUFFERED=1   # ensures logs appear immediately in `docker compose logs`
